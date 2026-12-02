@@ -1,0 +1,33 @@
+# Statische Codeanalyse mit Semgrep für PHP und JavaScript. Ergebnisse erscheinen unter Security → Code scanning.
+name: Semgrep
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "23 4 * * 1"   # montags, damit neue Regeln auch ohne Codeänderung angewendet werden
+
+permissions:
+  contents: read
+
+jobs:
+  semgrep:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+    container:
+      image: semgrep/semgrep
+    steps:
+      - uses: actions/checkout@v4
+      - name: Semgrep ausführen
+        run: >
+          semgrep scan
+          --config p/php --config p/javascript --config p/security-audit --config p/owasp-top-ten
+          --exclude tests --metrics=off --sarif --output semgrep.sarif
+      - name: Ergebnisse an GitHub übergeben
+        if: always()
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: semgrep.sarif

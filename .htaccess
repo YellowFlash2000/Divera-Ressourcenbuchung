@@ -1,0 +1,29 @@
+# Ressourcenbuchung – Apache-Konfiguration
+Options -Indexes
+DirectoryIndex index.php
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Interne Verzeichnisse sperren
+    RewriteRule ^(src|templates|install|storage|tests)(/|$) - [F,L]
+
+    # Versteckte Dateien sperren
+    RewriteRule (^|/)\. - [F,L]
+
+    # Alles, was keine vorhandene Datei oder kein Verzeichnis ist, geht an index.php
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^ index.php [L]
+</IfModule>
+
+# Keine Rohdaten ausliefern
+<FilesMatch "\.(sql|md|log|bak|ini|lock)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>

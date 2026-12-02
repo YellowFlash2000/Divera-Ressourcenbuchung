@@ -1,0 +1,13 @@
+# Ressourcenbuchung – nichts Geheimes oder Laufzeitdaten einchecken
+# Der Ordner storage/ enthält Konfiguration, Sitzungen und Logs; nur die Schutzdatei bleibt.
+/storage/*
+!/storage/.htaccess
+
+# Testdaten und lokale Dateien
+*.sqlite
+*.log
+*.log.php
+setup-code.php
+.env
+.DS_Store
+Thumbs.db

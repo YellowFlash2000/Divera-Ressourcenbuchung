@@ -1,0 +1,7 @@
+# Hält die Bausteine der GitHub-Workflows aktuell. Die Anwendung selbst hat keine Fremdbibliotheken (kein Composer, kein npm).
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
