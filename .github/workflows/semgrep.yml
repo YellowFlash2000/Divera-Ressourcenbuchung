@@ -28,6 +28,6 @@ jobs:
           --exclude tests --metrics=off --sarif --output semgrep.sarif
       - name: Ergebnisse an GitHub übergeben
         if: always()
-        uses: github/codeql-action/upload-sarif@v3
+        uses: github/codeql-action/upload-sarif@v4
         with:
           sarif_file: semgrep.sarif
