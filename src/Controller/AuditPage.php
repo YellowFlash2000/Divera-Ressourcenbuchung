@@ -18,10 +18,12 @@ final class AuditPage
     {
         $f = Audit::filterFrom($_GET);
         [$cond, $params] = Audit::where($f);
+        // nosemgrep: php.lang.security.injection.tainted-sql-string.tainted-sql-string (SQL-Bedingung stammt aus Audit::where() (feste Teile mit Platzhaltern), Werte als Parameter.)
         $total = (int)Db::value('SELECT COUNT(*) FROM audit_log WHERE ' . $cond, $params);
         $pages = max(1, (int)ceil($total / Audit::PER_PAGE));
         $page = min($pages, max(1, is_string($_GET['seite'] ?? null) ? (int)$_GET['seite'] : 1));
         $entries = Db::all(
+            // nosemgrep: php.lang.security.injection.tainted-sql-string.tainted-sql-string (SQL-Bedingung stammt aus Audit::where() (feste Teile mit Platzhaltern), Werte als Parameter; LIMIT/OFFSET sind Zahlen.)
             'SELECT created_at, actor, action, details FROM audit_log WHERE ' . $cond
             . ' ORDER BY id DESC LIMIT ' . Audit::PER_PAGE . ' OFFSET ' . (($page - 1) * Audit::PER_PAGE),
             $params
@@ -43,8 +45,10 @@ final class AuditPage
     {
         $f = Audit::filterFrom($_GET);
         [$cond, $params] = Audit::where($f);
+        // nosemgrep: php.lang.security.injection.tainted-sql-string.tainted-sql-string (SQL-Bedingung stammt aus Audit::where() (feste Teile mit Platzhaltern), Werte als Parameter.)
         $total = (int)Db::value('SELECT COUNT(*) FROM audit_log WHERE ' . $cond, $params);
         $rows = Db::all(
+            // nosemgrep: php.lang.security.injection.tainted-sql-string.tainted-sql-string (SQL-Bedingung stammt aus Audit::where() (feste Teile mit Platzhaltern), Werte als Parameter; LIMIT ist eine Konstante.)
             'SELECT created_at, actor, action, details FROM audit_log WHERE ' . $cond . ' ORDER BY id DESC LIMIT ' . Audit::EXPORT_MAX,
             $params
         );

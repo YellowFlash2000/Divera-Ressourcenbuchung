@@ -7,6 +7,7 @@ declare(strict_types=1);
 if (PHP_SAPI === 'cli-server') {
     $reqPath = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
     $reqFile = __DIR__ . $reqPath;
+    // nosemgrep: php.lang.security.injection.tainted-filename.tainted-filename (Nur im PHP-Entwicklungsserver (cli-server), nur is_file(); auf dem Webspace läuft dieser Block nie.)
     if ($reqPath !== '/' && is_file($reqFile) && basename($reqFile) !== 'index.php') {
         return false;
     }

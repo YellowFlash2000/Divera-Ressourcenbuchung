@@ -52,6 +52,7 @@ final class AdminBookings
         $pages = max(1, (int)ceil($total / self::PER_PAGE));
         $page = min($pages, max(1, (int)($_GET['seite'] ?? 1)));
         $rows = Db::all(
+            // nosemgrep: php.lang.security.injection.tainted-sql-string.tainted-sql-string (SQL-Bedingung aus festen Teilen mit Platzhaltern, Werte als Parameter; LIMIT/OFFSET sind Zahlen.)
             'SELECT b.id, b.series_id, b.purpose, b.starts_at, b.ends_at, b.all_day, b.divera_event_id, b.divera_title, (SELECT COUNT(*) FROM divera_events d WHERE d.divera_id = b.divera_event_id) AS divera_present, s.contact_name, s.contact_email, s.created_by_user, '
             . '(SELECT COUNT(*) FROM bookings x WHERE x.series_id = b.series_id) AS series_count '
             . 'FROM bookings b JOIN booking_series s ON s.id = b.series_id WHERE ' . $cond
@@ -252,6 +253,7 @@ final class AdminBookings
         if ($resourceIds === []) {
             $errors[] = 'Bitte mindestens eine Ressource auswählen.';
         } else {
+            // nosemgrep: php.lang.security.injection.tainted-sql-string.tainted-sql-string (Es werden nur mit intval() umgewandelte Zahlen eingesetzt.)
             $found = Db::all('SELECT id, active FROM resources WHERE id IN (' . implode(',', array_map('intval', $resourceIds)) . ')');
             if (count($found) !== count($resourceIds)) {
                 $errors[] = 'Eine ausgewählte Ressource gibt es nicht.';

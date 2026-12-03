@@ -21,6 +21,7 @@ final class Availability
     {
         Security::sendHeaders();
         header('Content-Type: application/json; charset=utf-8');
+        // nosemgrep: php.lang.security.injection.echoed-request.echoed-request (Ausgabe ist json_encode einer Liste von Zahlen (Ressourcen-IDs), kein Text aus der Anfrage.)
         echo json_encode(['busy' => self::busy($_GET, $ignoreBookingId)]);
     }
 
